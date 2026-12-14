@@ -273,7 +273,10 @@ The static export is hosted separately as a Render Static Site from
 Render Blueprint from this repository and provide the database connection
 values and fresh WordPress salts when prompted. The MySQL/MariaDB database must
 be hosted separately and allow connections from Render. The database table
-prefix is `wp_`.
+prefix is `wp_`. For TiDB Cloud Starter, use the public endpoint with port
+`4000`, the database name created for WordPress, and the full TiDB-prefixed
+username shown in its connection details. The Blueprint enables TLS for the
+database connection.
 
 The Web Service uses Render's free, non-persistent filesystem. Existing uploads
 are included in the image, but uploads made through WordPress can be lost when
