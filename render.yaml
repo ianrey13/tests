@@ -1,0 +1,44 @@
+services:
+  - type: web
+    name: cc-presentation-wordpress
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /wp-login.php
+    envVars:
+      - key: WORDPRESS_DB_HOST
+        sync: false
+      - key: WORDPRESS_DB_NAME
+        sync: false
+      - key: WORDPRESS_DB_USER
+        sync: false
+      - key: WORDPRESS_DB_PASSWORD
+        sync: false
+      - key: WORDPRESS_TABLE_PREFIX
+        value: wp_
+      - key: WORDPRESS_DEBUG
+        value: "0"
+      - key: WORDPRESS_AUTH_KEY
+        sync: false
+      - key: WORDPRESS_SECURE_AUTH_KEY
+        sync: false
+      - key: WORDPRESS_LOGGED_IN_KEY
+        sync: false
+      - key: WORDPRESS_NONCE_KEY
+        sync: false
+      - key: WORDPRESS_AUTH_SALT
+        sync: false
+      - key: WORDPRESS_SECURE_AUTH_SALT
+        sync: false
+      - key: WORDPRESS_LOGGED_IN_SALT
+        sync: false
+      - key: WORDPRESS_NONCE_SALT
+        sync: false
+      - key: WORDPRESS_CONFIG_EXTRA
+        value: |
+          $render_host = getenv('RENDER_EXTERNAL_HOSTNAME');
+          if ($render_host) {
+              define('WP_HOME', 'https://' . $render_host);
+              define('WP_SITEURL', 'https://' . $render_host);
+          }

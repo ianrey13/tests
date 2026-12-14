@@ -264,21 +264,37 @@ To run the website locally:
 
 
 
-\## 9. Current Limitations
+\## 9. Render Deployment
 
+The static export is hosted separately as a Render Static Site from
+`wordpress/cc-portfolio-main/cc-portfolio-main`.
 
+`render.yaml` defines an optional Docker-based WordPress Web Service. Create a
+Render Blueprint from this repository and provide the database connection
+values and fresh WordPress salts when prompted. The MySQL/MariaDB database must
+be hosted separately and allow connections from Render. The database table
+prefix is `wp_`.
+
+The Web Service uses Render's free, non-persistent filesystem. Existing uploads
+are included in the image, but uploads made through WordPress can be lost when
+the service restarts or redeploys. The local `wp-config.php` and SQL dump are
+excluded from the Docker build context; configure secrets only in Render.
+
+\## 10. Current Limitations
 
 \- SureForms does not have a created form yet.
 
 \- SureForms form creation and submission have not been tested.
 
-\- The website currently runs on a local WordPress installation and is not publicly hosted.
+\- The full WordPress Web Service requires a reachable external MySQL/MariaDB database.
+
+\- Uploads made through the free Web Service are not persistent across restarts or redeploys.
 
 \- Project images and descriptions should be updated whenever the team's project information changes.
 
 
 
-\## 10. Conclusion
+\## 11. Conclusion
 
 
 

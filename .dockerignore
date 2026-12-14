@@ -1,0 +1,6 @@
+.git
+database/
+README.md
+wordpress/**
+!wordpress/wp-content/
+!wordpress/wp-content/**
